@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "test": "jest"
+  },
+  "dependencies": {
+    "@davemanufor/resultify": "file:../..",
+    "jest": "^30.2.0"
+  }
+}
