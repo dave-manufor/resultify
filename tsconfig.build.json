@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "types": []
+  },
+  "include": ["src", "index.ts", "async.ts", "jest.ts"],
+  "exclude": ["node_modules", "build", "integration", "test"]
+}

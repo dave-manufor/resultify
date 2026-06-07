@@ -1,13 +1,31 @@
 {
   "name": "@davemanufor/resultify",
-  "version": "1.0.3",
+  "version": "2.1.0",
   "description": "A lightweight, type-safe Result type for functional error handling in TypeScript. Provides Ok and Err variants for clear, expressive success and failure management in your code.",
   "main": "build/index.js",
   "module": "build/index.mjs",
   "types": "build/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./build/index.d.ts",
+      "import": "./build/index.mjs",
+      "require": "./build/index.js"
+    },
+    "./async": {
+      "types": "./build/async.d.ts",
+      "import": "./build/async.mjs",
+      "require": "./build/async.js"
+    },
+    "./jest": {
+      "types": "./build/jest.d.ts",
+      "import": "./build/jest.mjs",
+      "require": "./build/jest.js"
+    }
+  },
   "files": [
     "build",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "keywords": [
     "result",
@@ -27,8 +45,22 @@
   "homepage": "https://resultify.davman.dev",
   "scripts": {
     "test": "jest",
+    "test:integration": "npm run test:integration:js && npm run test:integration:ts",
+    "test:integration:js": "npm --prefix integration/package-test-js install && npm --prefix integration/package-test-js test",
+    "test:integration:ts": "npm --prefix integration/package-test-ts install && npm --prefix integration/package-test-ts test",
     "build": "tsup",
-    "prepare": "npm run build"
+    "check:bundle-size": "node scripts/check-bundle-size.mjs",
+    "check": "npm test && npm run build && npm run check:bundle-size && npm run test:integration",
+    "prepare": "npm run build",
+    "publish:provenance": "npm publish --provenance"
+  },
+  "peerDependencies": {
+    "jest": ">=29.0.0"
+  },
+  "peerDependenciesMeta": {
+    "jest": {
+      "optional": true
+    }
   },
   "author": "David Manufor",
   "license": "MIT",
@@ -39,7 +71,8 @@
     "tsup": "^8.5.0",
     "typescript": "^5.9.3"
   },
+  "sideEffects": false,
   "engines": {
-    "node": ">=14"
+    "node": ">=18"
   }
 }
